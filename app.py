@@ -8,7 +8,7 @@ import streamlit as st
 
 import blockchain as bc
 
-st.set_page_config(page_title="농식품 이력 관리", page_icon="🍓", layout="centered")
+st.set_page_config(page_title="농식품 이력 관리", page_icon="🌱", layout="centered")
 
 PAGES = ["① 참여자 입력", "② 소비자 조회", "③ 검증·변조 시연", "④ QR 코드"]
 APP_URL = "https://foodchain-nrcirt8ubduewtorau6ekf.streamlit.app"
@@ -29,7 +29,7 @@ def readings_df(readings: list) -> pd.DataFrame:
 
 
 # ───────────── 사이드바: 역할 로그인 ─────────────
-st.sidebar.title("🍓 농식품 이력 관리")
+st.sidebar.title("🌱 농식품 이력 관리")
 st.sidebar.caption(f"대상 식품: **{bc.FOOD['name']}**")
 
 query_pid = st.query_params.get("product")
@@ -164,7 +164,7 @@ elif page == PAGES[1]:
 
     if len(blocks) == len(bc.STAGES):
         if all(b.data["record"][bc.K_OK] for b in blocks):
-            st.success("🍓 전 단계 식품공학 기준 적합")
+            st.success("🌱 전 단계 식품공학 기준 적합")
         else:
             st.warning("⚠️ 일부 단계에서 기준 이탈이 기록되었습니다.")
 
